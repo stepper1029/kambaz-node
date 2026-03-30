@@ -6,8 +6,6 @@ export default function UsersDao(db) {
     users = [...users, newUser];
     return newUser;
   };
-  const findUserByUsername = (username) =>
-    users.find((user) => user.username === username);
   const findAllUsers = () => users;
   const findUserById = (userId) => users.find((user) => user._id === userId);
   const findUserByUsername = (username) =>

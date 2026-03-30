@@ -1,4 +1,4 @@
-import ModulesDao from "../modules/dao.js";
+import ModulesDao from "./dao.js";
 export default function ModulesRoutes(app, db) {
   const dao = ModulesDao(db);
   const findModulesForCourse = (req, res) => {
