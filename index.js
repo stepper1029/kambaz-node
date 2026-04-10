@@ -11,6 +11,7 @@ import UserRoutes from "./(kambaz)/users/routes.js";
 import CourseRoutes from "./(kambaz)/courses/routes.js";
 import AssignmentRoutes from "./(kambaz)/assignments/routes.js";
 import EnrollmentRoutes from "./(kambaz)/enrollments/routes.js";
+import ModulesRoutes from "./(kambaz)/modules/routes.js";
 
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz";
@@ -27,6 +28,9 @@ const sessionOptions = {
   secret: process.env.SESSION_SECRET || "kambaz",
   resave: false,
   saveUninitialized: false,
+  cookie: {
+    sameSite: "lax",
+  },
 };
 if (process.env.SERVER_ENV !== "development") {
   sessionOptions.proxy = true;
@@ -43,6 +47,7 @@ Lab5(app);
 Hello(app);
 UserRoutes(app, db);
 CourseRoutes(app, db);
-AssignmentRoutes(app, db);
+AssignmentRoutes(app);
 EnrollmentRoutes(app, db);
+ModulesRoutes(app, db);
 app.listen(process.env.PORT || 4000);

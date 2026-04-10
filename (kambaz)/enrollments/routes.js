@@ -1,7 +1,7 @@
 import EnrollmentsDao from "./dao.js";
 
-export default function EnrollmentRoutes(app, db) {
-  const dao = EnrollmentsDao(db);
+export default function EnrollmentRoutes(app) {
+  const dao = EnrollmentsDao();
 
   const enrollUserInCourse = (req, res) => {
     const currentUser = req.session["currentUser"];
