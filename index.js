@@ -25,7 +25,7 @@ app.use(
   }),
 );
 app.options(
-  "*",
+  /.*/,
   cors({
     credentials: true,
     origin: process.env.CLIENT_URL || "http://localhost:3000",
